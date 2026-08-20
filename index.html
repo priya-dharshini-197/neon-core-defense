@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NEON CORE // Defense Protocol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="vignette"></div>
+<div id="scanlines"></div>
+<div id="flash"></div>
+
+<div id="hud">
+  <div class="hud-corner" id="hud-score"><span class="hud-label">SCORE</span><span class="hud-value" id="score-val">0</span></div>
+  <div class="hud-corner" id="hud-wave"><span class="hud-label">SECTOR</span><span class="hud-value" id="wave-val">MERCURY</span></div>
+  <div id="hp-ring-wrap"><div id="hp-ring"></div><div id="hp-text">100</div></div>
+  <div id="wave-banner"></div>
+  <div id="overcharge-tag">OVERCHARGE ACTIVE</div>
+  <div id="boss-hp-wrap" class="hidden">
+    <div class="boss-hp-label" id="boss-name">SENTINEL PRIME</div>
+    <div class="boss-hp-track"><div class="boss-hp-fill" id="boss-hp-fill"></div></div>
+  </div>
+</div>
+
+<div class="screen" id="start-screen">
+  <div class="title">NEON CORE</div>
+  <div class="subtitle">
+    DEFENSE PROTOCOL // A reactor sits exposed at the edge of known space.<br>
+    Move the cursor to aim your <b>shield arc</b>. Click to fire a <b>pulse</b>.<br>
+    Block red intrusions. Let gold anomalies reach the core for <b>overcharge</b>.
+  </div>
+  <div class="enemy-legend">
+    <div class="legend-item"><div class="legend-icon drone"><span></span><span></span></div>DRONE — 1 HIT</div>
+    <div class="legend-item"><div class="legend-icon crawler"><span></span><span></span></div>CRAWLER — FAST</div>
+    <div class="legend-item"><div class="legend-icon sentinel"><span></span><span></span></div>SENTINEL — 2 HITS</div>
+    <div class="legend-item"><div class="legend-icon pickup"></div>ANOMALY — OVERCHARGE</div>
+    <div class="legend-item"><div class="legend-icon boss"><span></span><span></span><span></span></div>SECTOR BOSS</div>
+  </div>
+  <div class="theme-picker">
+    <div class="theme-swatch active" data-theme="neon"></div>
+    <div class="theme-swatch" data-theme="solar"></div>
+    <div class="theme-swatch" data-theme="bio"></div>
+    <div class="theme-swatch" data-theme="frost"></div>
+  </div>
+  <button class="btn" id="start-btn">INITIATE</button>
+</div>
+
+<div class="screen hidden" id="map-screen">
+  <div class="title" style="font-size:clamp(22px,4vw,34px); letter-spacing:5px;">STAR MAP</div>
+  <div class="subtitle" style="max-width:460px;">Select a sector to deploy. Clear each sector's boss to light the path onward.</div>
+  <div id="map-container">
+    <canvas id="map-lines"></canvas>
+    <div id="map-nodes"></div>
+  </div>
+</div>
+
+<div class="screen hidden" id="sector-clear-screen">
+  <div class="title" style="font-size:clamp(24px,4.5vw,42px); color:var(--gold); text-shadow:0 0 24px rgba(255,213,74,0.7);">SECTOR CLEARED</div>
+  <div class="subtitle" id="sector-clear-name">MERCURY SECURED</div>
+  <div class="stat-row">
+    <div class="stat"><div class="n" id="sector-score">0</div><div class="l">SCORE</div></div>
+  </div>
+  <button class="btn" id="continue-btn">RETURN TO MAP</button>
+</div>
+
+<div class="screen hidden" id="gameover-screen">
+  <div class="title" style="font-size:clamp(26px,5vw,46px); color:var(--danger); text-shadow:0 0 24px rgba(255,58,94,0.7);">CORE BREACHED</div>
+  <div class="stat-row">
+    <div class="stat"><div class="n" id="final-score">0</div><div class="l">SCORE</div></div>
+    <div class="stat"><div class="n" id="final-wave">MERCURY</div><div class="l">SECTOR REACHED</div></div>
+  </div>
+  <button class="btn" id="restart-btn">REBOOT</button>
+</div>
+
+<div id="highscore-popup" class="hidden">
+  <div id="highscore-card">
+    <div class="hs-label">NEW HIGH SCORE</div>
+    <div class="hs-score" id="hs-score-val">0</div>
+    <div class="hs-sub">previous best beaten</div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
